@@ -9,17 +9,17 @@ body {
   background: #101114;
   color: white;
   font-family: Arial, sans-serif;
-  padding: 15px;
+  padding: 12px;
 }
 
 header {
   text-align: center;
-  padding: 20px 5px;
+  padding: 22px 5px;
 }
 
 header h1 {
-  color: #ff3434;
-  font-size: 27px;
+  color: #ff3030;
+  font-size: 26px;
 }
 
 header p {
@@ -37,7 +37,7 @@ header p {
 
 input {
   width: 100%;
-  padding: 14px;
+  padding: 15px;
   background: #25262c;
   color: white;
   border: 1px solid #444;
@@ -46,18 +46,18 @@ input {
 }
 
 button {
-  padding: 13px;
+  padding: 14px;
   border: none;
   border-radius: 8px;
   background: #ff3030;
   color: white;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
   cursor: pointer;
 }
 
 button:active {
-  transform: scale(0.98);
+  opacity: 0.8;
 }
 
 .clear {
@@ -69,7 +69,7 @@ button:active {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 20px auto;
   color: #bbb;
   font-size: 13px;
@@ -93,7 +93,7 @@ button:active {
 
 .video-card h3 {
   font-size: 13px;
-  margin-bottom: 7px;
+  margin-bottom: 8px;
 }
 
 .video-box {
@@ -114,7 +114,7 @@ button:active {
 }
 
 .play-button {
-  width: 85%;
+  width: 90%;
   background: #e62117;
   font-size: 13px;
 }
