@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube 50 Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>▶ YouTube 50 Player</h1>
+    <p>Play one video in 50 independent players</p>
+  </header>
+
+  <main>
+    <div class="controls">
+      <input
+        type="url"
+        id="videoURL"
+        placeholder="Paste YouTube video URL here"
+      >
+      <button id="generate">Generate 50 Players</button>
+      <button id="clear" class="clear">Clear All</button>
+    </div>
+
+    <div class="info">
+      <span id="count">Players: 0/50</span>
+      <span id="status">Enter a YouTube URL</span>
+    </div>
+
+    <div id="videoGrid" class="video-grid"></div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
