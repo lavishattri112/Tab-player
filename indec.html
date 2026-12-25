@@ -11,23 +11,24 @@
 
   <header>
     <h1>▶ YouTube 50 Player</h1>
-    <p>Play one video in 50 independent players</p>
+    <p>50 Independent Video Players</p>
   </header>
 
   <main>
     <div class="controls">
       <input
-        type="url"
+        type="text"
         id="videoURL"
-        placeholder="Paste YouTube video URL here"
+        placeholder="Paste YouTube Shorts or Video URL"
       >
-      <button id="generate">Generate 50 Players</button>
-      <button id="clear" class="clear">Clear All</button>
+
+      <button id="generate">GENERATE 50 PLAYERS</button>
+      <button id="clear" class="clear">CLEAR ALL</button>
     </div>
 
     <div class="info">
       <span id="count">Players: 0/50</span>
-      <span id="status">Enter a YouTube URL</span>
+      <span id="status">Waiting for URL...</span>
     </div>
 
     <div id="videoGrid" class="video-grid"></div>
