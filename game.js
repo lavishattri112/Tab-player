@@ -10,25 +10,35 @@ const TOTAL_PLAYERS = 50;
 
 function getVideoID(url) {
   try {
-    const parsed = new URL(url);
+    const parsed = new URL(url.trim());
+    const host = parsed.hostname.replace(/^www\./, "");
+
     let id = "";
 
-    if (parsed.hostname === "youtu.be") {
-      id = parsed.pathname.slice(1).split("/")[0];
-    } else {
-      id = parsed.searchParams.get("v") || "";
-
-      if (!id) {
+    if (host === "youtu.be") {
+      id = parsed.pathname.split("/")[1] || "";
+    } else if (
+      host === "youtube.com" ||
+      host === "m.youtube.com" ||
+      host === "youtube-nocookie.com"
+    ) {
+      if (parsed.pathname === "/watch") {
+        id = parsed.searchParams.get("v") || "";
+      } else {
         const parts = parsed.pathname.split("/");
-        const index = parts.findIndex(p =>
-          ["shorts", "embed", "live"].includes(p)
+        const index = parts.findIndex(part =>
+          ["shorts", "embed", "live"].includes(part)
         );
-        if (index !== -1) id = parts[index + 1];
+
+        if (index !== -1) {
+          id = parts[index + 1] || "";
+        }
       }
     }
 
     return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
-  } catch {
+
+  } catch (error) {
     return null;
   }
 }
@@ -38,7 +48,7 @@ function createPlayer(id, number) {
   card.className = "video-card";
 
   const heading = document.createElement("h3");
-  heading.textContent = `Player ${number}`;
+  heading.textContent = "Player " + number;
 
   const box = document.createElement("div");
   box.className = "video-box";
@@ -47,21 +57,30 @@ function createPlayer(id, number) {
   button.className = "play-button";
   button.textContent = "▶ PLAY VIDEO";
 
-  button.onclick = () => {
+  button.addEventListener("click", () => {
     if (box.querySelector("iframe")) return;
 
     const iframe = document.createElement("iframe");
 
     iframe.src =
-      `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&enablejsapi=1`;
+      "https://www.youtube-nocookie.com/embed/" +
+      encodeURIComponent(id) +
+      "?playsinline=1&autoplay=1";
 
-    iframe.title = `Player ${number}`;
-    iframe.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    iframe.title = "YouTube Player " + number;
+
+    iframe.allow =
+      "autoplay; encrypted-media; picture-in-picture; fullscreen";
+
     iframe.allowFullscreen = true;
+
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+    iframe.loading = "lazy";
 
     box.replaceChildren(iframe);
     button.textContent = "VIDEO LOADED";
-  };
+  });
 
   box.appendChild(button);
   card.append(heading, box);
@@ -69,8 +88,8 @@ function createPlayer(id, number) {
   return card;
 }
 
-generate.onclick = () => {
-  const id = getVideoID(videoURL.value.trim());
+generate.addEventListener("click", () => {
+  const id = getVideoID(videoURL.value);
 
   if (!id) {
     status.textContent = "Invalid YouTube URL!";
@@ -88,11 +107,12 @@ generate.onclick = () => {
   videoGrid.appendChild(fragment);
 
   count.textContent = "Players: 50/50";
-  status.textContent = "Players created!";
-};
+  status.textContent = "50 players generated!";
+});
 
-clear.onclick = () => {
+clear.addEventListener("click", () => {
   videoGrid.replaceChildren();
+
   count.textContent = "Players: 0/50";
-  status.textContent = "Cleared!";
-};
+  status.textContent = "All players cleared!";
+});
